@@ -1,12 +1,9 @@
 defmodule FoggyForest do
-  def part_1(input), do: count(input) |> elem(0)
-  def part_2(input), do: count(input) |> elem(1)
-
-  defp count(input) do
-    lines = String.trim(input) |> String.split("\n", trim: true)
-
+  defp parse(input) do
     trees =
-      lines
+      input
+      |> String.trim()
+      |> String.split("\n", trim: true)
       |> Enum.with_index()
       |> Enum.flat_map(fn {line, row} ->
         line
@@ -17,7 +14,11 @@ defmodule FoggyForest do
         end)
       end)
 
-    grid = MapSet.new(trees)
+    {trees, MapSet.new(trees)}
+  end
+
+  defp count(input) do
+    {trees, grid} = parse(input)
 
     Enum.reduce(trees, {0, 0}, fn {row, column}, {aligned, all} ->
       Enum.reduce(trees, {aligned, all}, fn {row2, column2}, {a, b} ->
@@ -34,4 +35,7 @@ defmodule FoggyForest do
       end)
     end)
   end
+
+  def part_1(input), do: count(input) |> elem(0)
+  def part_2(input), do: count(input) |> elem(1)
 end

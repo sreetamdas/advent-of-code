@@ -1,17 +1,8 @@
 defmodule FulminatingFarmland do
-  def part_1(input) do
+  defp parse(input) do
     input
     |> String.trim()
     |> String.to_charlist()
-    |> travel()
-  end
-
-  def part_2(input) do
-    input
-    |> String.trim()
-    |> String.to_charlist()
-    |> rearrange()
-    |> travel()
   end
 
   defp rearrange(chars) do
@@ -30,13 +21,6 @@ defmodule FulminatingFarmland do
     [r, v, b, g, y, o] |> Enum.flat_map(&Enum.reverse/1)
   end
 
-  defp index(?r), do: 0
-  defp index(?o), do: 1
-  defp index(?y), do: 2
-  defp index(?g), do: 3
-  defp index(?b), do: 4
-  defp index(?v), do: 5
-
   defp travel(chars) do
     Enum.reduce(chars, {0, 0}, fn char, {position, total} ->
       target = index(char)
@@ -44,5 +28,25 @@ defmodule FulminatingFarmland do
       {target, total + distance}
     end)
     |> elem(1)
+  end
+
+  defp index(?r), do: 0
+  defp index(?o), do: 1
+  defp index(?y), do: 2
+  defp index(?g), do: 3
+  defp index(?b), do: 4
+  defp index(?v), do: 5
+
+  def part_1(input) do
+    input
+    |> parse()
+    |> travel()
+  end
+
+  def part_2(input) do
+    input
+    |> parse()
+    |> rearrange()
+    |> travel()
   end
 end
